@@ -1,0 +1,16 @@
+body{
+    background-color: #f0f0f6;
+}
+h2{
+    color: blue;
+    text-align: center;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    color: pink;
+}
