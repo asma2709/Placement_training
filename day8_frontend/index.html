@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple frontend for testing Day 8 user authentication and role-based API routes."
+    />
+    <title>Day Eight — Auth Studio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Day Eight home">
+          <span class="brand-icon" aria-hidden="true">8</span>
+          <span>day<span class="brand-light">eight</span></span>
+        </a>
+        <span class="topbar-note">API target <code>localhost:5001</code></span>
+      </header>
+
+      <main class="layout">
+        <section class="intro">
+          <p class="eyebrow">AUTHENTICATION · ACCESS CONTROL</p>
+          <h1>Your API,<br />within reach.</h1>
+          <p class="intro-copy">
+            Create an account, sign in, and see how your API protects profile and role-based routes.
+          </p>
+
+          <div class="feature-list" aria-label="Features">
+            <div class="feature">
+              <span class="feature-mark" aria-hidden="true">✓</span>
+              <span><strong>Secure sign in</strong><small>JWT-backed user sessions</small></span>
+            </div>
+            <div class="feature">
+              <span class="feature-mark" aria-hidden="true">↗</span>
+              <span><strong>Route checks</strong><small>Profile, member, and admin access</small></span>
+            </div>
+          </div>
+
+          <div class="decor-card" aria-hidden="true">
+            <div class="decor-top"><span></span><span></span><span></span></div>
+            <div class="decor-line short"></div>
+            <div class="decor-line"></div>
+            <div class="decor-line medium"></div>
+            <div class="decor-pill">200 <span>OK</span></div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Authentication workspace">
+          <div id="auth-view" class="panel auth-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" id="form-eyebrow">YOUR ACCOUNT</p>
+                <h2 id="form-title">Welcome back</h2>
+                <p class="panel-subtitle" id="form-subtitle">Sign in to continue to your workspace.</p>
+              </div>
+              <span class="heading-mark" aria-hidden="true">✳</span>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Account action">
+              <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true">
+                Sign in
+              </button>
+              <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">
+                Create account
+              </button>
+            </div>
+
+            <div id="auth-message" class="notice" role="status" hidden></div>
+
+            <form id="auth-form">
+              <label id="name-field" class="field" hidden>
+                <span>Full name</span>
+                <input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" />
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  maxlength="254"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="At least 8 characters"
+                  minlength="8"
+                  required
+                />
+              </label>
+              <label class="field" id="role-field">
+                <span>Account role</span>
+                <select name="role" required>
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <label class="field" id="admin-invite-field" hidden>
+                <span>Admin invite code</span>
+                <input name="adminInviteCode" type="password" autocomplete="off" />
+              </label>
+              <p class="role-help" id="role-help">
+                Admin sign-up requires a private invite code configured by the backend owner.
+              </p>
+              <button class="primary-button" id="submit-button" type="submit">
+                Sign in <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <p class="panel-footnote">Passwords are sent only to your local backend.</p>
+          </div>
+
+          <div id="dashboard-view" class="panel dashboard-panel" hidden>
+            <div class="dashboard-heading">
+              <div class="avatar" id="user-avatar">U</div>
+              <div class="user-heading">
+                <p class="eyebrow">SIGNED IN</p>
+                <h2 id="user-name">Your account</h2>
+                <p class="user-email" id="user-email"></p>
+              </div>
+              <span class="role-badge" id="user-role">user</span>
+            </div>
+
+            <div id="dashboard-message" class="notice" role="status" hidden></div>
+
+            <section id="admin-user-panel" class="admin-user-panel" hidden aria-labelledby="admin-user-title">
+              <div class="section-label">
+                <span>ADMIN TOOLS</span>
+                <span class="section-rule"></span>
+              </div>
+              <h3 id="admin-user-title">Create an account</h3>
+              <p class="admin-panel-copy">Choose a role for this account. Only admins can use this form.</p>
+              <form id="admin-user-form" class="admin-user-form">
+                <label class="field">
+                  <span>Full name</span>
+                  <input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required />
+                </label>
+                <label class="field">
+                  <span>Email address</span>
+                  <input name="email" type="email" autocomplete="email" maxlength="254" required />
+                </label>
+                <label class="field">
+                  <span>Temporary password</span>
+                  <input name="password" type="password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <label class="field">
+                  <span>Role</span>
+                  <select name="role" required>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </label>
+                <button class="primary-button" type="submit">Create account</button>
+              </form>
+            </section>
+
+            <div class="section-label">
+              <span>PROTECTED ROUTES</span>
+              <span class="section-rule"></span>
+            </div>
+            <div class="route-list">
+              <button class="route-button" type="button" data-route="/api/users/profile">
+                <span class="route-icon profile-icon" aria-hidden="true">◎</span>
+                <span class="route-copy"><strong>My profile</strong><small>GET /api/users/profile</small></span>
+                <span class="route-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="route-button" type="button" data-route="/api/users/member">
+                <span class="route-icon member-icon" aria-hidden="true">◇</span>
+                <span class="route-copy"><strong>Member area</strong><small>GET /api/users/member</small></span>
+                <span class="route-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="route-button" type="button" data-route="/api/users/admin">
+                <span class="route-icon admin-icon" aria-hidden="true">⌘</span>
+                <span class="route-copy"><strong>Admin area</strong><small>GET /api/users/admin</small></span>
+                <span class="route-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <pre id="result-output" class="result-output" aria-live="polite">Choose a protected route to test your access.</pre>
+            <button class="signout-button" id="signout-button" type="button">Sign out</button>
+          </div>
+
+          <p class="workspace-caption">A small interface for your Day 8 backend.</p>
+        </section>
+      </main>
+      <footer class="footer"><span>DAY 08</span><span>AUTH STUDIO</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

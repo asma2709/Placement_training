@@ -1,0 +1,281 @@
+#root {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+  padding: 20px 0 56px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px 20px;
+  border: 1px solid #e3e9e5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(28, 54, 40, 0.04);
+}
+
+.site-brand {
+  color: #245c49;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #4c5a51;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: #edf4ef;
+  color: #245c49;
+}
+
+.page {
+  padding: 54px 0 20px;
+}
+
+.welcome-panel {
+  padding: clamp(32px, 7vw, 72px);
+  border-radius: 20px;
+  background: linear-gradient(130deg, #eaf3ed, #f8f6ef);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #47745a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: #20342a;
+}
+
+.welcome-panel h1,
+.page-heading h1,
+.login-card h1 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+}
+
+.page-lead {
+  max-width: 560px;
+  color: #68756c;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #286047;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #1e4b36;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.home-features {
+  padding-top: 48px;
+}
+
+.section-title,
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.section-title h2,
+.page-heading h1 {
+  margin-bottom: 10px;
+}
+
+.feature-grid,
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.content-card {
+  padding: 24px;
+  border: 1px solid #e3e9e5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.content-card h2,
+.content-card h3 {
+  margin: 16px 0 8px;
+  font-size: 19px;
+}
+
+.content-card p {
+  margin-bottom: 0;
+  color: #68756c;
+  line-height: 1.6;
+}
+
+.card-number {
+  color: #60806b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.page-heading {
+  max-width: 660px;
+}
+
+.about-card,
+.contact-card {
+  max-width: 650px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 240px;
+}
+
+.users-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.users-list h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.users-list p {
+  margin-bottom: 0;
+  color: #68756c;
+}
+
+.text-button {
+  margin-top: auto;
+  padding: 9px 0 0;
+  border: 0;
+  background: transparent;
+  color: #68756c;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  border: 1px solid #e3e9e5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(28, 54, 40, 0.06);
+}
+
+.login-card h1 {
+  font-size: 32px;
+}
+
+.login-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.login-card label {
+  display: grid;
+  gap: 7px;
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d6dfd8;
+  border-radius: 8px;
+}
+
+.login-card .primary-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  #root {
+    width: calc(100% - 28px);
+    padding-top: 14px;
+  }
+
+  .site-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .feature-grid,
+  .course-grid,
+  .users-list {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding-top: 34px;
+  }
+}
