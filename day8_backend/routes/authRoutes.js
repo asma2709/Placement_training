@@ -108,7 +108,7 @@ router.post("/login", async (req, res) => {
             !(await bcrypt.compare(password, user.password)) ||
             (role !== undefined && user.role !== role)
         ) {
-            return res.status(401).json({ message: "Invalid email, password, or role" });
+            return res.status(401).json({ message: "Invalid email or password" });
         }
 
         const token = jwt.sign(
